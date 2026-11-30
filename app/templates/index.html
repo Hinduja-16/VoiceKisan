@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceKisan - Smart Farming Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌱 VoiceKisan</h1>
+        <p class="subtitle">Your Smart Farming Assistant</p>
+
+        <div class="card">
+
+            <h2>Namaste, Farmer! 👨‍🌾</h2>
+
+            <p>Ask your farming questions in English or Telugu.</p>
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Example: How to grow rice?"
+            >
+
+            <select id="language">
+                <option value="en-IN">English</option>
+                <option value="te-IN">తెలుగు (Telugu)</option>
+            </select>
+
+            <div class="buttons">
+                <button id="askBtn">Ask Question</button>
+                <button id="voiceBtn">🎤 Speak</button>
+            </div>
+
+            <div id="result" class="result">
+                Your answer will appear here.
+            </div>
+
+            <button onclick="speakAnswer()">
+                🔊 Speak Answer
+            </button>
+
+        </div>
+
+        <p class="footer">Made with ❤️ for Indian Farmers</p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script>
+        function speakAnswer() {
+            const answer = document.getElementById("result").innerText;
+            const language = document.getElementById("language").value;
+
+            if (!answer || answer === "Your answer will appear here.") {
+                alert("Please ask a question first!");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const speech = new SpeechSynthesisUtterance(answer);
+
+            speech.lang = language;
+            speech.rate = 0.9;
+
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+
+</body>
+</html>
