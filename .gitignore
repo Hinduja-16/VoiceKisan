@@ -6,3 +6,5 @@ __pycache__/
 !.env.example
 app/static/audio/*.mp3
 VoiceKisan.zip
+
+telugu_test.mp3
